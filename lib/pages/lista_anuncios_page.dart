@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../database/database_helper.dart';
 import '../models/anuncio.dart';
+import 'login_api_page.dart';
 import 'cadastro_anuncio_page.dart';
 
 enum AcaoAnuncio { editar, excluir, sms, email, whatsapp }
@@ -217,6 +218,18 @@ class _ListaAnunciosPageState extends State<ListaAnunciosPage> {
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
+        actions: [
+          IconButton(
+            tooltip: 'Comunicação com API REST',
+            icon: const Icon(Icons.cloud_outlined),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const LoginApiPage()),
+              );
+            },
+          ),
+        ],
       ),
       body: carregando
           ? const Center(child: CircularProgressIndicator())
